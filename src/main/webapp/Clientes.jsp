@@ -1,0 +1,20 @@
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Clientes</title>
+</head>
+<body>
+	<h2>Alta Cliente</h2>
+
+	<form method="post" action="ServletClientes">
+		
+		<p>Nombre: <input type="text" name="nombre"></input></p>
+		<p>Apellido: <input type="text" name="apellido"></input></p>	  
+		
+	</form>
+
+</body>
+</html>
