@@ -11,8 +11,8 @@
 
 	<form method="post" action="ServletClientes">
 		
-		<p>Nombre: <input type="text" name="nombre"></input></p>
-		<p>Apellido: <input type="text" name="apellido"></input></p>	  
+		<p>Nombre: <input type="text" pattern="[A-Za-z\s]+" name="nombre" required></input></p>
+		<p>Apellido: <input type="text" pattern="[A-Za-z\s]+" name="apellido" required></input></p>	  
 		
 	</form>
 
