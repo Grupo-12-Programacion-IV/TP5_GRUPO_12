@@ -20,6 +20,8 @@
 		<p>Email: <input type="email" name="email" required></p>
 		<p>Teléfono: <input type="text" pattern="\d{10}" title="telefono" required></p>
 		
+		<p>Localidad: <input type="text" pattern="[A-Za-z\s]+" name="localidad" required></p>
+		<p>Provincia: <input type="text" pattern="[A-Za-z\s]+" name="provincia" required></p>
 	</form>
 
 </body>
