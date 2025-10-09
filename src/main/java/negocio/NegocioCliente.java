@@ -1,6 +1,8 @@
 package negocio;
 
 import java.util.ArrayList;
+import java.time.LocalDate;
+
 import datos.DaoCliente;
 import datos.IDaoCliente;
 import entidad.Cliente;
@@ -17,7 +19,7 @@ public class NegocioCliente implements INegocioCliente
     @Override
     public boolean ValidarCampos(Cliente cliente)
     {
-        String regexLetras = "[a-zA-Z]+";
+        String regexLetras = "[a-zA-Z ]+";
 
         String dni = String.valueOf(cliente.getDni());
         String cuil = cliente.getCuil();
@@ -62,7 +64,7 @@ public class NegocioCliente implements INegocioCliente
             !nacionalidad.matches(regexLetras) ||
             !localidad.matches(regexLetras) ||
             !provincia.matches(regexLetras) ||
-            !correo_electronico.matches("[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}")
+            !correo_electronico.matches("[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}") ||
             !telefono.matches("\\d{10}") ||
         )
         {
@@ -70,8 +72,8 @@ public class NegocioCliente implements INegocioCliente
         }
         if
         (
-            !fecha_nacimiento.isBefore(LocalDate.now()) ||
-            !fecha_nacimiento.isEqual(LocalDate.now())
+            !fecha.isBefore(LocalDate.now()) ||
+            !fecha.isEqual(LocalDate.now())
         )
         {
             return false;   // Fecha de nacimiento inválida (futura)
