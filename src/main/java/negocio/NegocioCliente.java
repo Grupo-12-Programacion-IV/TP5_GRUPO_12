@@ -65,7 +65,7 @@ public class NegocioCliente implements INegocioCliente
             !localidad.matches(regexLetras) ||
             !provincia.matches(regexLetras) ||
             !correo_electronico.matches("[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}") ||
-            !telefono.matches("\\d{10}") ||
+            !telefono.matches("\\d{10}")
         )
         {
             return false;   // Falla de validación de formato
@@ -82,15 +82,10 @@ public class NegocioCliente implements INegocioCliente
     }
 
 	@Override
-	public boolean AltaCliente(Cliente cliente)
+	public int AltaCliente(Cliente cliente)
     {
-	    if(!ValidarCampos(cliente))
-        {
-            return false;   // Validación de campos fallida
-        }
-
 		int filas = daoCliente.AltaCliente(cliente);
-		return (filas == 1); // Si devuelve una fila afectada (true), se logro el alta. Si no devuelve false, no se logró el alta
+		return filas; // Si devuelve una fila afectada (true), se logro el alta. Si no devuelve false, no se logró el alta
 	}
 
 	@Override
